@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>Cooldeep502</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#07151f">
+<link rel="manifest" href="/manifest.json">
+<link rel="icon" href="/icon.svg">
+<style>
+:root{--bg:#07151f;--sf:#0f2636;--ln:#1b3a50;--tx:#e6f2f5;--mu:#86a5b2;--ac:#2fd0c0;--hot:#ff7a5c}
+*{box-sizing:border-box;margin:0}
+[hidden]{display:none!important}
+html,body{height:100%;overflow:hidden}
+body{background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top)}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+header{display:flex;align-items:center;gap:8px;padding:14px 16px 8px}
+h1{flex:1;font-size:1.4rem;direction:ltr;text-align:start}h1 span{color:var(--hot)}
+.chip{background:var(--sf);border:1px solid var(--ln);border-radius:20px;padding:7px 14px;font-size:.9rem}
+#content{flex:1;overflow-y:auto;padding:4px 10px 150px}
+ul{list-style:none}
+.row{display:flex;align-items:center;border-bottom:1px solid var(--ln)}
+.song{flex:1;min-width:0;display:flex;align-items:center;gap:12px;padding:10px 6px;text-align:start}
+.cv{background-size:cover;background-position:center;display:grid;place-items:center;font-weight:700;color:#ffffffcc;border-radius:8px;flex:none}
+.cv.sm{width:48px;height:48px;font-size:1.2rem}
+.t{flex:1;min-width:0}.t b,.t small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.t small{color:var(--mu);margin-top:2px}
+.row.on .t b{color:var(--ac)}
+.heart{font-size:1.3rem;padding:10px 12px;color:var(--hot)}
+.empty{padding:44px 20px 14px;text-align:center;color:var(--mu);line-height:1.8}
+.newpl{width:100%;padding:12px;margin:6px 0 10px;border:1px dashed var(--ln);border-radius:10px;color:var(--ac)}
+.plrow{display:block;width:100%;text-align:start;padding:14px 8px;border-bottom:1px solid var(--ln)}
+.plrow small{display:block;color:var(--mu);margin-top:2px}
+.ph{display:flex;align-items:center;gap:10px;padding:6px 0 10px}.ph b{flex:1}.ph button{padding:6px 10px;color:var(--mu)}
+#mini{position:fixed;inset:auto 8px calc(54px + env(safe-area-inset-bottom)) 8px;display:none;align-items:center;background:var(--sf);border:1px solid var(--ln);border-radius:12px;padding-inline-end:6px}
+#mini .song{padding:6px}
+#mini .cv{width:42px;height:42px}
+.pp{background:var(--ac);color:#04201d;border-radius:50%;width:40px;height:40px;flex:none}
+nav{position:fixed;inset:auto 0 0 0;display:flex;background:var(--sf);border-top:1px solid var(--ln);padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;padding:14px 0;color:var(--mu)}nav button.on{color:var(--ac);font-weight:600}
+#full{position:fixed;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;padding:calc(12px + env(safe-area-inset-top)) 24px calc(20px + env(safe-area-inset-bottom));background:linear-gradient(180deg,var(--fh,#12384f),var(--bg) 72%);transform:translateY(100%);visibility:hidden;transition:transform .3s,visibility .3s}
+#full.open{transform:none;visibility:visible}
+#close{align-self:flex-start;font-size:1.6rem;padding:4px 10px}
+.cv.lg{width:min(78vw,50vh,340px);aspect-ratio:1;font-size:5rem;border-radius:16px;margin:auto 0 20px;box-shadow:0 20px 50px #0008}
+#ft{font-size:1.25rem;text-align:center}#fa{color:var(--mu);margin-top:4px;text-align:center}
+.seek{display:flex;align-items:center;gap:10px;direction:ltr;width:100%;max-width:420px;margin-top:20px;font-size:.8rem;color:var(--mu)}
+input[type=range]{flex:1;accent-color:var(--ac)}
+.ctl{display:flex;align-items:center;gap:28px;margin-top:8px;direction:ltr}
+.ctl button{font-size:1.6rem;padding:8px 10px}
+.ctl .pp{width:64px;height:64px;font-size:1.5rem}
+.acts{display:flex;gap:10px;margin:14px 0 auto}
+.acts button{padding:8px 16px;border:1px solid var(--ln);border-radius:20px;font-size:.9rem}
+dialog{background:var(--sf);color:var(--tx);border:1px solid var(--ln);border-radius:14px;padding:20px;width:min(92vw,380px);margin:auto}
+dialog::backdrop{background:#000a}
+dialog h2{font-size:1.1rem;margin-bottom:6px}
+dialog label{display:block;margin:10px 0 4px;color:var(--mu);font-size:.9rem}
+dialog input{width:100%;padding:10px;border-radius:8px;border:1px solid var(--ln);background:var(--bg);color:var(--tx)}
+.tabs{display:flex;gap:8px;margin-bottom:6px}.tabs button{flex:1;padding:8px;border-radius:8px;border:1px solid var(--ln);color:var(--mu)}.tabs .on{color:var(--ac);border-color:var(--ac)}
+.btns{display:flex;gap:10px;margin-top:16px}.btns button{flex:1;padding:10px;border-radius:8px;border:1px solid var(--ln)}.btns .go{background:var(--ac);color:#04201d;border:0;font-weight:600}
+.msg{margin-top:10px;color:var(--hot);font-size:.9rem;min-height:1.2em}
+#pllist button{display:block;width:100%;text-align:start;padding:12px 4px;border-bottom:1px solid var(--ln)}
+@media(prefers-reduced-motion:reduce){#full{transition:none}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Cool<span>deep</span>502</h1>
+  <button class="chip" id="upBtn" hidden>+ أغنية</button>
+  <button class="chip" id="acc">دخول</button>
+</header>
+<main id="content"></main>
+
+<div id="mini">
+  <button class="song" id="mopen"><div class="cv" id="mcv"></div><span class="t"><b id="mt"></b><small id="ma"></small></span></button>
+  <button class="pp" id="mpp" aria-label="تشغيل">▶</button>
+</div>
+<nav>
+  <button data-v="all" class="on">الأغاني</button>
+  <button data-v="favs">المفضلة</button>
+  <button data-v="pls">Playlists</button>
+</nav>
+
+<section id="full" aria-label="المشغل">
+  <button id="close" aria-label="سد">⌄</button>
+  <div class="cv lg" id="fcv"></div>
+  <div id="ft"></div><div id="fa"></div>
+  <div class="seek"><span id="cur">0:00</span><input type="range" id="seek" min="0" max="100" value="0" step="0.1" aria-label="التقدم"><span id="dur">0:00</span></div>
+  <div class="ctl">
+    <button id="prev" aria-label="السابقة">⏮</button>
+    <button class="pp" id="pp" aria-label="تشغيل">▶</button>
+    <button id="next" aria-label="التالية">⏭</button>
+  </div>
+  <div class="acts"><button id="fheart">♡</button><button id="fadd">+ playlist</button><button id="fdel" hidden>🗑</button></div>
+</section>
+
+<dialog id="auth">
+  <div id="guest">
+    <div class="tabs"><button id="tl" class="on">دخول</button><button id="tr">حساب جديد</button></div>
+    <div id="nwrap" hidden><label>الاسم</label><input id="aname"></div>
+    <label>الإيميل</label><input id="aemail" type="email" dir="ltr" autocomplete="email">
+    <label>كلمة السر</label><input id="apass" type="password" dir="ltr" autocomplete="current-password">
+    <div class="msg" id="amsg"></div>
+    <div class="btns"><button id="acancel">سد</button><button class="go" id="ago">دخول</button></div>
+  </div>
+  <div id="prof" hidden>
+    <h2 id="pname"></h2><p id="pmail" style="color:var(--mu)"></p>
+    <div class="btns"><button id="pclose">سد</button><button class="go" id="plogout">خروج</button></div>
+  </div>
+</dialog>
+
+<dialog id="upl">
+  <h2>زيد أغنية</h2>
+  <label>ملف الأغنية</label><input id="ufile" type="file" accept="audio/*">
+  <label>الغلاف (اختياري)</label><input id="ucover" type="file" accept="image/*">
+  <label>العنوان</label><input id="utitle">
+  <label>الفنان</label><input id="uartist">
+  <div class="msg" id="umsg"></div>
+  <div class="btns"><button id="ucancel">إلغاء</button><button class="go" id="ugo">رفع</button></div>
+</dialog>
+
+<dialog id="pld">
+  <h2 id="pltitle"></h2>
+  <div id="pllist"></div>
+  <label>playlist جديدة</label><input id="plname" placeholder="الاسم">
+  <div class="btns"><button id="plclose">سد</button><button class="go" id="plmake">صاوب</button></div>
+</dialog>
+
+<audio id="audio" preload="metadata"></audio>
+<script>
+const $ = id => document.getElementById(id);
+const ls = {g:k=>{try{return localStorage.getItem(k)}catch{return null}}, s:(k,v)=>{try{v?localStorage.setItem(k,v):localStorage.removeItem(k)}catch{}}};
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const fmt = s => isFinite(s) ? Math.floor(s/60)+":"+String(Math.floor(s%60)).padStart(2,"0") : "0:00";
+let token = ls.g("tk")||"", me = null, songs = [], favs = new Set(), pls = [], view = "all", q = [], qi = -1, cur = null, plSong = null, mode = "login";
+const audio = $("audio");
+
+async function api(p, o={}){
+  const h = {...(o.headers||{})};
+  if(token) h.authorization = "Bearer "+token;
+  if(o.json){ h["content-type"]="application/json"; o.body = JSON.stringify(o.json); }
+  try{
+    const r = await fetch("/api/"+p, {...o, headers:h});
+    let d = null; try{ d = await r.json(); }catch{}
+    return {ok:r.ok, status:r.status, d};
+  }catch{ return {ok:false, status:0, d:null}; }
+}
+const hue = s => (s.id*47)%360;
+const cvStyle = s => s.has_cover ? `background-image:url(/api/songs/${s.id}/cover)` : `background:linear-gradient(135deg,hsl(${hue(s)} 55% 38%),hsl(${(hue(s)+50)%360} 60% 18%))`;
+const cvHtml = (s,c) => `<div class="cv ${c}" style="${cvStyle(s)}">${s.has_cover?"":esc((s.title||"?")[0])}</div>`;
+
+async function loadUser(){
+  const [f,p] = await Promise.all([api("favorites"), api("playlists")]);
+  favs = new Set(f.d||[]); pls = p.d||[];
+}
+async function boot(){
+  songs = (await api("songs")).d || [];
+  if(token){
+    const m = await api("me");
+    if(m.ok){ me = m.d; await loadUser(); } else if(m.status===401){ token=""; ls.s("tk",""); }
+  }
+  head(); paint();
+}
+function head(){
+  $("acc").textContent = me ? me.name.split(" ")[0] : "دخول";
+  $("upBtn").hidden = !(me && me.admin);
+  $("fdel").hidden = !(me && me.admin);
+}
+function list(){
+  if(view==="all") return songs;
+  if(view==="favs") return songs.filter(s=>favs.has(s.id));
+  const p = pls.find(p=>p.id===view.pl);
+  return p ? p.songs.map(id=>songs.find(s=>s.id===id)).filter(Boolean) : [];
+}
+function paint(){
+  document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on", b.dataset.v===(view.pl?"pls":view)));
+  const c = $("content");
+  if(!me && view!=="all"){
+    c.innerHTML = '<p class="empty">دخل لحسابك باش تستعمل المفضلة والـ playlists.</p><button class="newpl" id="loginb">دخول / حساب جديد</button>'; return;
+  }
+  if(view==="pls"){
+    c.innerHTML = '<button class="newpl" id="newpl">+ playlist جديدة</button>' + (pls.length ? pls.map(p=>`<button class="plrow" data-p="${p.id}"><b>${esc(p.name)}</b><small>${p.songs.length} أغنية</small></button>`).join("") : '<p class="empty">ما عندك حتى playlist.</p>');
+    return;
+  }
+  const L = list();
+  const head = view.pl ? `<div class="ph"><button id="back">›</button><b>${esc(pls.find(p=>p.id===view.pl)?.name||"")}</b><button id="delpl">حذف</button></div>` : "";
+  c.innerHTML = head + (L.length ? "<ul>"+L.map((s,i)=>`<li class="row ${cur&&cur.id===s.id?"on":""}"><button class="song" data-i="${i}">${cvHtml(s,"sm")}<span class="t"><b>${esc(s.title)}</b><small>${esc(s.artist||"—")}</small></span></button><button class="heart" data-id="${s.id}" aria-label="مفضلة">${favs.has(s.id)?"♥":"♡"}</button></li>`).join("")+"</ul>"
+    : `<p class="empty">${view==="favs"?"دوز على ♡ فأي أغنية باش تجي هنا.":view.pl?"هاد playlist خاوية.":"ما كاين حتى أغنية."}</p>`);
+}
+$("content").onclick = async e => {
+  const t = e.target.closest("button"); if(!t) return;
+  if(t.classList.contains("song")) return play(list(), +t.dataset.i);
+  if(t.classList.contains("heart")) return toggleFav(+t.dataset.id);
+  if(t.dataset.p){ view = {pl:+t.dataset.p}; return paint(); }
+  if(t.id==="newpl") return openPl(null);
+  if(t.id==="loginb") return openAcc();
+  if(t.id==="back"){ view="pls"; return paint(); }
+  if(t.id==="delpl"){
+    if(!t.dataset.arm){ t.dataset.arm=1; t.textContent="تأكيد؟"; return; }
+    await api("playlists/"+view.pl, {method:"DELETE"});
+    pls = pls.filter(p=>p.id!==view.pl); view="pls"; paint();
+  }
+};
+document.querySelector("nav").onclick = e => { const b=e.target.closest("button"); if(b){ view=b.dataset.v; paint(); } };
+
+async function toggleFav(id){
+  if(!needLogin()) return;
+  const has = favs.has(id);
+  const r = await api("favorites/"+id, {method: has?"DELETE":"PUT"});
+  if(r.ok){ has ? favs.delete(id) : favs.add(id); paint(); sync(); }
+}
+
+// ---- player ----
+function play(L, i){
+  if(i<0||i>=L.length) return;
+  q = L; qi = i; cur = L[i];
+  audio.src = `/api/songs/${cur.id}/audio`;
+  audio.play().catch(()=>{});
+  $("mini").style.display = "flex";
+  for(const [cv,t,a] of [["mcv","mt","ma"]]){ $(cv).outerHTML = cvHtml(cur,"").replace('class="cv "',`class="cv" id="${cv}" `); }
+  $("mt").textContent = cur.title; $("ma").textContent = cur.artist||"";
+  $("fcv").outerHTML = cvHtml(cur,"lg").replace('class="cv lg"','class="cv lg" id="fcv"');
+  $("ft").textContent = cur.title; $("fa").textContent = cur.artist||"";
+  $("full").style.setProperty("--fh", `hsl(${hue(cur)} 45% 22%)`);
+  if("mediaSession" in navigator){
+    navigator.mediaSession.metadata = new MediaMetadata({title:cur.title, artist:cur.artist||"Cooldeep502",
+      artwork:[{src: cur.has_cover?`/api/songs/${cur.id}/cover`:"/icon.svg", sizes:"512x512"}]});
+  }
+  sync(); paint();
+}
+function sync(){ $("fheart").textContent = cur && favs.has(cur.id) ? "♥" : "♡"; }
+const next = () => q.length && play(q, (qi+1)%q.length);
+const prev = () => audio.currentTime>3 ? (audio.currentTime=0) : q.length && play(q, (qi-1+q.length)%q.length);
+const toggle = () => cur ? (audio.paused ? audio.play() : audio.pause()) : null;
+$("pp").onclick = $("mpp").onclick = toggle;
+$("next").onclick = next; $("prev").onclick = prev;
+$("mopen").onclick = () => $("full").classList.add("open");
+$("close").onclick = () => $("full").classList.remove("open");
+audio.onplay = () => $("pp").textContent = $("mpp").textContent = "⏸";
+audio.onpause = () => $("pp").textContent = $("mpp").textContent = "▶";
+audio.onended = next;
+audio.ontimeupdate = () => { $("cur").textContent = fmt(audio.currentTime); if(audio.duration) $("seek").value = audio.currentTime/audio.duration*100; };
+audio.onloadedmetadata = () => $("dur").textContent = fmt(audio.duration);
+$("seek").oninput = e => { if(audio.duration) audio.currentTime = e.target.value/100*audio.duration; };
+if("mediaSession" in navigator){
+  const ms = navigator.mediaSession;
+  ms.setActionHandler("play",()=>audio.play()); ms.setActionHandler("pause",()=>audio.pause());
+  ms.setActionHandler("nexttrack",next); ms.setActionHandler("previoustrack",prev);
+}
+$("fheart").onclick = () => cur && toggleFav(cur.id);
+$("fadd").onclick = () => cur && needLogin() && openPl(cur);
+let arm = false;
+$("fdel").onclick = async () => {
+  if(!cur) return;
+  if(!arm){ arm = true; $("fdel").textContent = "تأكيد الحذف؟"; return; }
+  arm = false; $("fdel").textContent = "🗑";
+  await api("songs/"+cur.id, {method:"DELETE"});
+  audio.pause(); audio.removeAttribute("src"); cur = null;
+  $("mini").style.display = "none"; $("full").classList.remove("open");
+  songs = (await api("songs")).d || []; await loadUser(); paint();
+};
+
+// ---- account ----
+function setMode(m){
+  mode = m; $("tl").classList.toggle("on", m==="login"); $("tr").classList.toggle("on", m==="reg");
+  $("nwrap").hidden = m==="login"; $("ago").textContent = m==="login" ? "دخول" : "سجّل"; $("amsg").textContent = "";
+}
+function openAcc(){
+  $("guest").hidden = !!me; $("prof").hidden = !me;
+  if(me){ $("pname").textContent = me.name; $("pmail").textContent = me.email; } else setMode("login");
+  $("auth").showModal();
+}
+function needLogin(){ if(me) return true; openAcc(); return false; }
+$("acc").onclick = openAcc;
+$("tl").onclick = () => setMode("login"); $("tr").onclick = () => setMode("reg");
+$("acancel").onclick = $("pclose").onclick = () => $("auth").close();
+$("ago").onclick = async () => {
+  const r = await api(mode==="login"?"login":"register", {method:"POST", json:{email:$("aemail").value, password:$("apass").value, name:$("aname").value}});
+  if(!r.ok){ $("amsg").textContent = r.d?.error || "وقع مشكل، عاود."; return; }
+  token = r.d.token; ls.s("tk", token); me = r.d.user; await loadUser();
+  $("auth").close(); $("apass").value = ""; head(); paint(); sync();
+};
+$("plogout").onclick = async () => {
+  await api("logout", {method:"POST"});
+  token = ""; ls.s("tk",""); me = null; favs = new Set(); pls = []; view = "all";
+  $("auth").close(); head(); paint(); sync();
+};
+
+// ---- upload (admin) ----
+$("upBtn").onclick = () => { $("umsg").textContent = ""; $("upl").showModal(); };
+$("ucancel").onclick = () => $("upl").close();
+$("ugo").onclick = async () => {
+  const f = $("ufile").files[0];
+  if(!f){ $("umsg").textContent = "ختار ملف الأغنية."; return; }
+  const fd = new FormData(); fd.append("file", f);
+  const cv = $("ucover").files[0]; if(cv) fd.append("cover", cv);
+  fd.append("title", $("utitle").value); fd.append("artist", $("uartist").value);
+  $("umsg").textContent = "جاري الرفع...";
+  const r = await api("songs", {method:"POST", body:fd});
+  if(r.ok){
+    $("upl").close(); ["ufile","ucover","utitle","uartist"].forEach(i=>$(i).value="");
+    songs = (await api("songs")).d || []; paint();
+  } else $("umsg").textContent = "وقع مشكل فالرفع.";
+};
+
+// ---- playlists ----
+function renderPl(){
+  $("pltitle").textContent = plSong ? "زيد فـ playlist" : "playlist جديدة";
+  $("pllist").innerHTML = plSong ? pls.map(p=>`<button data-p="${p.id}">${esc(p.name)}${p.songs.includes(plSong.id)?" ✓":""}</button>`).join("") : "";
+}
+function openPl(song){ plSong = song; renderPl(); $("plname").value = ""; $("pld").showModal(); }
+$("plclose").onclick = () => $("pld").close();
+$("pllist").onclick = async e => {
+  const b = e.target.closest("button"); if(!b) return;
+  const p = pls.find(x=>x.id===+b.dataset.p), has = p.songs.includes(plSong.id);
+  const r = await api(`playlists/${p.id}/songs/${plSong.id}`, {method: has?"DELETE":"PUT"});
+  if(r.ok){ p.songs = has ? p.songs.filter(x=>x!==plSong.id) : [...p.songs, plSong.id]; renderPl(); paint(); }
+};
+$("plmake").onclick = async () => {
+  const name = $("plname").value.trim(); if(!name) return;
+  const r = await api("playlists", {method:"POST", json:{name}});
+  if(!r.ok) return;
+  const p = {id:r.d.id, name, songs:[]}; pls.push(p);
+  if(plSong){ await api(`playlists/${p.id}/songs/${plSong.id}`, {method:"PUT"}); p.songs.push(plSong.id); renderPl(); $("plname").value = ""; }
+  else $("pld").close();
+  paint();
+};
+
+if("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js");
+boot();
+</script>
+</body>
+</html>
